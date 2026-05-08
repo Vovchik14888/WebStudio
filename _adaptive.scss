@@ -1,0 +1,549 @@
+// ============================================================
+//  WebStudio — Responsive styles
+//  Breakpoints:
+//    tablet  → max-width: 768px
+//    mobile  → max-width: 480px
+// ============================================================
+
+// ── Mixins ──────────────────────────────────────────────────
+@mixin tablet {
+  @media (max-width: 768px) { @content; }
+}
+
+@mixin mobile {
+  @media (max-width: 480px) { @content; }
+}
+
+
+// ============================================================
+//  BURGER MENU
+// ============================================================
+
+// Кнопка-бургер (три лінії)
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 200;
+
+  @include tablet { display: flex; }
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #212121;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+
+  // Анімація в ✕ при відкритті
+  &.active {
+    span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+    span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+}
+
+// Мобільне меню (оверлей)
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 150;
+  align-items: flex-start;
+  justify-content: flex-end;
+
+  &.open {
+    display: flex;
+  }
+
+  &__panel {
+    width: 280px;
+    height: 100%;
+    background: #fff;
+    padding: 60px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    overflow-y: auto;
+    animation: slideIn 0.3s ease;
+  }
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #212121;
+    line-height: 1;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    a {
+      font-family: Roboto, sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      color: #212121;
+      text-decoration: none;
+
+      &:hover { color: #2196F3; }
+    }
+  }
+
+  &__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    a {
+      font-family: Roboto, sans-serif;
+      font-size: 14px;
+      color: #757575;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      img { width: 16px; }
+    }
+  }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+// Блокування скролу body
+body.no-scroll {
+  overflow: hidden;
+}
+
+
+// ============================================================
+//  SHARED — header & footer (used on both pages)
+// ============================================================
+
+// ── index.html header ───────────────────────────────────────
+header {
+  .header_first {
+    @include tablet {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      margin-bottom: 16px;
+      padding: 0 16px;
+    }
+
+    // Ховаємо звичайну навігацію на tablet/mobile
+    &_nav,
+    &_container {
+      @include tablet { display: none; }
+    }
+
+    &--img {
+      @include tablet { width: 120px; }
+    }
+  }
+
+  .header_second {
+    &_box {
+      @include tablet {
+        padding-top: 100px;
+        padding-bottom: 100px;
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      @include mobile {
+        padding-top: 60px;
+        padding-bottom: 60px;
+      }
+
+      &--title {
+        @include tablet {
+          font-size: 28px;
+          line-height: 40px;
+        }
+
+        @include mobile {
+          font-size: 22px;
+          line-height: 32px;
+        }
+      }
+
+      &--btn {
+        @include tablet { margin-left: auto; margin-right: auto; display: block; }
+      }
+    }
+  }
+}
+
+// ── second.html header ──────────────────────────────────────
+header {
+  .header_container {
+    @include tablet {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    // Ховаємо звичайну навігацію
+    &_box1 {
+      @include tablet {
+        max-width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      &_nav {
+        @include tablet { display: none; }
+      }
+    }
+
+    &_box2 {
+      @include tablet { display: none; }
+    }
+  }
+}
+
+
+// ── Shared footer ────────────────────────────────────────────
+footer {
+  .footer {
+    &_container {
+      // TABLET: три колонки зменшуємо до двох рядків
+      @include tablet {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 32px;
+        padding: 40px 24px;
+      }
+
+      // MOBILE: одна колонка, все по центру
+      @include mobile {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 40px 16px;
+      }
+
+      &_box1 {
+        @include tablet {
+          width: 100%;
+          max-width: 100%;
+          padding-bottom: 0;
+        }
+
+        @include mobile {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+
+      // На tablet: іконки та підписка поруч (два блоки в одному рядку)
+      &_box2 {
+        @include tablet {
+          width: calc(50% - 16px);
+          max-width: none;
+        }
+
+        @include mobile {
+          width: 100%;
+          max-width: 100%;
+        }
+
+        &--title {
+          @include mobile { text-align: center; }
+        }
+
+        &_boxs {
+          @include tablet { justify-content: flex-start; gap: 10px; }
+          @include mobile { justify-content: center; }
+        }
+      }
+
+      &_box3 {
+        @include tablet {
+          width: calc(50% - 16px);
+          max-width: none;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        @include mobile {
+          width: 100%;
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+        }
+
+        &_boxs {
+          @include tablet { max-width: 100%; width: 100%; }
+          @include mobile { max-width: 100%; text-align: center; }
+
+          &--title {
+            @include mobile { text-align: center; }
+          }
+
+          &--input {
+            @include tablet { max-width: 100%; }
+          }
+        }
+
+        &--btn {
+          @include tablet { margin-top: 0; }
+        }
+      }
+    }
+  }
+}
+
+// ── Modal ───────────────────────────────────────────────────
+.modal {
+  &__content {
+    @include tablet {
+      max-width: 90%;
+      padding: 24px;
+    }
+
+    @include mobile {
+      max-width: 95%;
+      padding: 16px;
+    }
+  }
+}
+
+
+// ============================================================
+//  INDEX PAGE (style.scss)
+// ============================================================
+
+main {
+  // ── Features section ──────────────────────────────────────
+  .features {
+    @include tablet {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 60px;
+      margin-bottom: 60px;
+      padding: 0 24px;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+
+    &_box {
+      @include tablet { max-width: calc(50% - 15px); }
+
+      @include mobile {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      &_background {
+        @include tablet { width: 100%; }
+      }
+    }
+  }
+
+  // ── Work section ──────────────────────────────────────────
+  .work {
+    @include tablet { padding: 0 24px; }
+    @include mobile { padding: 0 16px; }
+
+    &_container {
+      @include tablet {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 60px;
+      }
+
+      @include mobile { margin-bottom: 40px; }
+
+      &_box {
+        @include tablet { width: 100%; }
+
+        img {
+          @include tablet { width: 100%; height: auto; }
+        }
+      }
+    }
+
+    &--title {
+      @include tablet { font-size: 28px; }
+      @include mobile { font-size: 22px; }
+    }
+  }
+
+  // ── Team section ──────────────────────────────────────────
+  .team {
+    &_container {
+      @include tablet {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        padding: 0 24px;
+      }
+
+      @include mobile {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 16px;
+      }
+
+      &_box {
+        @include tablet { max-width: calc(50% - 15px); }
+
+        @include mobile {
+          max-width: 100%;
+          width: 100%;
+        }
+      }
+    }
+
+    &--text {
+      @include tablet {
+        font-size: 28px;
+        padding-top: 60px;
+        padding-bottom: 30px;
+      }
+
+      @include mobile { font-size: 22px; }
+    }
+  }
+
+  // ── Clients section ───────────────────────────────────────
+  .clients {
+    @include tablet { padding: 60px 24px 0; }
+    @include mobile { padding: 40px 16px 0; }
+
+    &--title {
+      @include tablet { font-size: 28px; }
+      @include mobile { font-size: 22px; }
+    }
+
+    &_container {
+      @include tablet {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      @include mobile { gap: 12px; }
+
+      &_box {
+        @include tablet {
+          max-width: calc(33.333% - 12px);
+          padding-bottom: 40px;
+        }
+
+        @include mobile { max-width: calc(50% - 6px); }
+
+        &--btn {
+          @include tablet { width: 100%; }
+        }
+      }
+    }
+  }
+}
+
+
+// ============================================================
+//  PORTFOLIO PAGE (second.css / second.scss)
+// ============================================================
+
+main {
+  .main_container {
+    // ── Filter buttons row ──────────────────────────────────
+    &_box {
+      @include tablet {
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+        padding: 0 24px;
+        gap: 8px;
+        margin-bottom: 30px;
+      }
+
+      @include mobile {
+        padding: 0 16px;
+        margin-bottom: 24px;
+      }
+
+      &--btn1,
+      &--btn2,
+      &--btn3,
+      &--btn4,
+      &--btn5 {
+        @include tablet { height: 34px; font-size: 14px; }
+        @include mobile { height: 30px; font-size: 13px; }
+      }
+    }
+
+    // ── Portfolio grid ──────────────────────────────────────
+    &_boxs {
+      @include tablet {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 0 24px;
+        margin-bottom: 60px;
+      }
+
+      @include mobile {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+        margin-bottom: 40px;
+      }
+
+      &_box {
+        @include tablet { max-width: 100%; }
+
+        &--overlay {
+          @include mobile {
+            transform: translateY(0);
+            opacity: 0.92;
+          }
+        }
+      }
+    }
+  }
+}
